@@ -1,2 +1,20 @@
+@import "tailwindcss";
 
+@theme {
+    --color-kite-blue: #387ed1;
+    --color-kite-blue-hover: #2d6bb5;
+    --color-kite-blue-light: #f0f6fc;
+
+    --color-kite-white: #ffffff;
+    --color-kite-bg: #f9f9f9;
+    --color-kite-border: #e5e5e5;
+
+    --color-kite-text: #444444;
+    --color-kite-secondary: #666666;
+    --color-kite-muted: #999999;
+
+    --color-kite-green: #4caf50;
+    --color-kite-red: #df514c;
+    --color-kite-orange: #ff9800;
+}
 

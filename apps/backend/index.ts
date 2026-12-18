@@ -1,5 +1,11 @@
 import express from "express"
 import cors from "cors"
+import multer from "multer";
+import type {
+    Request,
+    Response,
+    NextFunction
+} from "express";
 import { upload } from "./middleware/upload"
 import { parsePdf } from "./utils/parsePdf"
 import { resumeSchema } from "./schemas/resumeSchema"
@@ -42,6 +48,39 @@ app.use("/api/v1/user", userRouter);
 //     }
 
 //})
+
+app.use((error: Error,req: Request,res: Response,next: NextFunction) => {
+
+    if (res.headersSent) {
+        return next(error);
+    }
+
+    if (error instanceof multer.MulterError) {
+
+        if (error.code === "LIMIT_FILE_SIZE") {
+            return res.status(413).json({
+                message: "Resume must not exceed 5 MB"
+            });
+        }
+
+        return res.status(400).json({
+            message: error.message
+        });
+    }
+
+    if (error.message === "only the pdf are allowed") {
+        return res.status(400).json({
+            message: "Only PDF files are allowed"
+        });
+    }
+
+    console.error(error);
+
+    return res.status(500).json({
+        message: "Internal server error"
+    });
+
+});
 
 app.listen(4000,()=>{
     console.log("server is running")

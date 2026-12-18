@@ -12,7 +12,10 @@ export {
     Role,
     JobStatus,
     ApplicationStatus,
-    VerificationStatus
+    VerificationStatus,
+    WorkMode,
+    EmploymentType,
+    Eligibility
 } from "./generated/prisma/enums";
 
 export type {
@@ -22,3 +25,4 @@ export type {
     Application,
     ClientProfile
 } from "./generated/prisma/client";
+export type { Prisma } from "./generated/prisma/client";

@@ -62,23 +62,66 @@ enum JobStatus {
   PUBLISHED
   CLOSED
 }
+enum WorkMode {
+    IN_OFFICE
+    REMOTE
+    HYBRID
+}
+
+enum EmploymentType {
+    FULL_TIME
+    PART_TIME
+    INTERNSHIP
+    CONTRACT
+}
+
+enum Eligibility {
+    FRESHER
+    EXPERIENCED
+    STUDENT
+}
 model Job {
-  id           String        @id @default(uuid())
-  title        String
-  company      String
-  description  String
-  requirements Json?
-  status       JobStatus     @default(DRAFT)
+    id              String         @id @default(uuid())
+    title           String
+    company         String
+    category        String
+    location        String?
+    openings        Int            @default(1)
 
-  clientId     String
-  client       User          @relation(fields: [clientId], references: [id])
+    minSalary       Int?
+    maxSalary       Int?
+    currency        String         @default("INR")
 
-  applications Application[]
+    workMode        WorkMode
+    employmentType  EmploymentType
+    eligibility     Eligibility[]
 
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
+    minExperience   Float?
+    maxExperience   Float?
 
-  @@index([clientId])
+    aboutCompany    String?
+    description     String
+    responsibilities String[]
+
+    requirements    Json?
+
+    deadline        DateTime?
+    status          JobStatus      @default(DRAFT)
+
+    clientId        String
+    client          User           @relation(fields: [clientId], references: [id])
+
+    applications    Application[]
+
+    createdAt       DateTime       @default(now())
+    updatedAt       DateTime       @updatedAt
+
+    @@index([clientId])
+    @@index([status])
+    @@index([category])
+    @@index([location])
+    @@index([workMode])
+    @@index([employmentType])
 }
 enum ApplicationStatus {
   APPLIED
