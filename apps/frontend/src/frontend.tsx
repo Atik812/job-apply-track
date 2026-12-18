@@ -76,15 +76,20 @@ const app = (
 );
 
 
-type HotData = {
-    root?: Root;
-};
+const container = document.getElementById("root");
 
-const hotData = import.meta.hot?.data as
-    HotData | undefined;
+if (!container) {
+    throw new Error("Root element not found");
+}
 
-const root = hotData
-    ? (hotData.root ??= createRoot(elem))
-    : createRoot(elem);
+if (import.meta.hot) {
+    const root =
+        (import.meta.hot.data.root as Root | undefined)
+        ?? createRoot(container);
 
-root.render(app);
+    import.meta.hot.data.root = root;
+
+    root.render(app);
+} else {
+    createRoot(container).render(app);
+}
