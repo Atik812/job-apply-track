@@ -260,27 +260,28 @@ router.get("/jobs/:id", async (req, res) => {
                 ]
             },
 
-            select: {
-                id: true,
-                title: true,
-                company: true,
-                category: true,
-                location: true,
-                openings: true,
-                minSalary: true,
-                maxSalary: true,
-                currency: true,
-                workMode: true,
-                employmentType: true,
-                eligibility: true,
-                minExperience: true,
-                maxExperience: true,
-                aboutCompany: true,
-                description: true,
-                responsibilities: true,
-                deadline: true,
-                createdAt: true
-            }
+                    select: {
+                                id: true,
+                                title: true,
+                                company: true,
+                                category: true,
+                                location: true,
+                                openings: true,
+                                minSalary: true,
+                                maxSalary: true,
+                                currency: true,
+                                workMode: true,
+                                employmentType: true,
+                                eligibility: true,
+                                minExperience: true,
+                                maxExperience: true,
+                                aboutCompany: true,
+                                description: true,
+                                responsibilities: true,
+                                deadline: true,
+                                status: true,       // Added this
+                                createdAt: true
+                    }
 
         });
 
