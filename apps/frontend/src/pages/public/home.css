@@ -1,0 +1,62 @@
+.jt-home { color:#132f50; font-family: "Segoe UI", system-ui, sans-serif; }
+.jt-wrap { max-width:1152px; padding-inline:24px; margin-inline:auto; position:relative }
+.jt-hero { background:linear-gradient(107deg,#fbfdff 3%,#f3f9ff 39%,#d8edff 100%); overflow:hidden }
+.jt-hero .jt-wrap { min-height:clamp(480px,41vw,590px); display:flex; align-items:center }
+.jt-copy { padding-block:68px; position:relative; z-index:1 }
+.jt-copy h1 { font-size:clamp(54px,5.25vw,78px); letter-spacing:-.062em; line-height:1.07; font-weight:650 }
+.jt-copy em { font-family:Georgia,"Times New Roman",serif; font-size:1.13em; font-weight:400; letter-spacing:-.055em; color:#2368c7 }
+.jt-copy p { max-width:440px; font-size:18px; line-height:1.65; color:#445e78; margin-top:23px }
+.jt-actions { display:flex; gap:12px; margin-top:32px; flex-wrap:wrap }
+.jt-actions a,.jt-hiring a { display:inline-flex; align-items:center; justify-content:center; gap:12px; border-radius:9px; padding:14px 22px; font-weight:600; font-size:15px; transition:background-color .18s }
+.jt-primary { background:#2465bf; color:white; box-shadow:0 5px 14px #205eaf20 }
+.jt-primary:hover { background:#164b97 }
+.jt-secondary { background:white; color:#194a83; border:1px solid #b3c9e0 }
+.jt-secondary:hover,.jt-hiring a:hover { background:#e5f2ff }
+.jt-landscape { position:absolute; width:max(64%,calc(50% + 11vw)); right:min(0px,calc(576px - 50vw)); bottom:0; pointer-events:none }
+.jt-steps { padding-block:60px 68px }
+.jt-home h2 { font-size:30px; letter-spacing:-.04em; font-weight:600; line-height:1.25 }
+.jt-columns { display:grid; grid-template-columns:repeat(3,1fr); gap:36px; margin-top:32px }
+.jt-step { display:flex; gap:16px }
+.jt-step span { display:grid; place-items:center; width:48px; height:48px; flex:none; background:#edf5ff; color:#2465bf; border-radius:15px }
+.jt-step h3 { font-size:18px; font-weight:600; letter-spacing:-.02em }
+.jt-step p,.jt-hiring p { font-size:15px; line-height:1.65; margin-top:6px; color:#51677d }
+.jt-hiring { max-width:1104px; width:calc(100% - 48px); margin-bottom:64px; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:36px 40px; background:#153c69; color:white; border-radius:18px }
+.jt-hiring p { color:#d7e8fa }
+.jt-hiring a { background:white; color:#164b97; flex:none }
+@media (min-width:1440px) {
+    .jt-landscape { width:860px; height:590px }
+}
+@media (min-width:1610px) {
+    .jt-landscape { right:-230px; mask-image:linear-gradient(to left,transparent,black 15%) }
+}
+@media (max-width:1050px) {
+    .jt-copy p { max-width:375px }
+    .jt-actions a { padding:13px 16px }
+    .jt-columns { gap:22px }
+    .jt-step { flex-direction:column }
+}
+@media (max-width:850px) {
+    .jt-copy h1 { font-size:46px }
+    .jt-copy p { max-width:330px; font-size:16px }
+    .jt-actions a { font-size:14px; padding:12px }
+    .jt-hero .jt-wrap { min-height:410px }
+    .jt-hiring { flex-direction:column; align-items:flex-start }
+}
+@media (max-width:740px) {
+    .jt-hero .jt-wrap { display:block; padding-bottom:min(84vw,460px) }
+    .jt-copy { text-align:center; padding:44px 0 0 }
+    .jt-copy h1 { font-size:clamp(34px,9.6vw,54px) }
+    .jt-copy p { margin:16px auto 0; max-width:370px }
+    .jt-actions { margin-top:22px; justify-content:center; gap:8px }
+    .jt-actions a { font-size:14px; gap:6px; padding:12px 14px }
+    .jt-landscape { width:min(116%,640px); right:0 }
+    .jt-steps { padding-block:38px }
+    .jt-columns { grid-template-columns:1fr; margin-top:24px }
+    .jt-step { flex-direction:row }
+    .jt-home h2 { font-size:26px }
+    .jt-hiring { padding:26px 20px; margin-bottom:36px }
+    .jt-hiring a { font-size:14px; padding:12px }
+}
+@media (max-width:380px) {
+    .jt-actions a { width:100% }
+}
