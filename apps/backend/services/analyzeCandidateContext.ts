@@ -1,5 +1,4 @@
-import ollama from "ollama";
-import { z } from "zod";
+import { generateAIResponse } from "./aiProvider";
 
 import {
     ContextualAnalysisSchema
@@ -9,22 +8,29 @@ import type {
     JobRequirements
 } from "../schemas/jobRequirementsSchema";
 
+
 type ContextInput = {
+
     jobTitle: string;
+
     requirements: JobRequirements;
+
     resumeData: unknown;
+
 };
 
-export async function analyzeCandidateContext(input: ContextInput) {
 
-    const response = await ollama.chat({
+export async function analyzeCandidateContext(
+    input: ContextInput
+) {
 
-        model: "qwen2.5:3b",
+    const analysis = await generateAIResponse({
 
-        messages: [
-            {
-                role: "system",
-                content: `
+        schemaName: "contextual_analysis",
+
+        schema: ContextualAnalysisSchema,
+
+        systemPrompt: `
 You are a job-related resume evidence extraction assistant.
 
 Compare the supplied job requirements with the
@@ -74,38 +80,19 @@ Rules:
     has no applicable requirements.
 
 15. Return only valid JSON matching the schema.
-                `
-            },
+        `,
 
-            {
-                role: "user",
-                content: JSON.stringify({
-                    jobTitle: input.jobTitle,
-                    requirements: input.requirements,
-                    resumeData: input.resumeData
-                })
-            }
-        ],
+        userPrompt: JSON.stringify({
 
-        format: z.toJSONSchema(
-            ContextualAnalysisSchema
-        ),
+            jobTitle: input.jobTitle,
 
-        stream: false,
+            requirements: input.requirements,
 
-        options: {
-            temperature: 0
-        }
+            resumeData: input.resumeData
+
+        })
 
     });
-
-    const parsedData = JSON.parse(
-        response.message.content
-    );
-
-    const analysis = ContextualAnalysisSchema.parse(
-        parsedData
-    );
 
     return analysis;
 

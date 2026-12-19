@@ -1,21 +1,87 @@
-export function getRelevantResumeData(resumeData: unknown) {
+function isObject(
+    value: unknown
+): value is Record<string, unknown> {
 
-    if (
-        typeof resumeData !== "object" ||
-        resumeData === null ||
-        Array.isArray(resumeData)
-    ) {
+    return (
+        typeof value === "object" &&
+        value !== null &&
+        !Array.isArray(value)
+    );
+
+}
+
+
+export function getRelevantResumeData(
+    resumeData: unknown
+) {
+
+    if (!isObject(resumeData)) {
         throw new Error("Invalid resume data");
     }
 
-    const resume = resumeData as Record<string, unknown>;
+    // Support old and new experience fields
+
+    const rawExperience =
+        resumeData.experience ??
+        resumeData.experince ??
+        [];
+
+
+    // Convert legacy experience objects into arrays
+
+    const experience = Array.isArray(rawExperience)
+        ? rawExperience.filter(isObject)
+        : isObject(rawExperience)
+            ? [rawExperience]
+            : [];
+
+
+    // Support old and new skill category names
+
+    const rawSkills = resumeData.skills;
+
+    let skills: unknown = rawSkills ?? {};
+
+    if (isObject(rawSkills)) {
+
+        const {
+            language,
+            ...remainingSkills
+        } = rawSkills;
+
+        skills = {
+
+            ...remainingSkills,
+
+            languages:
+                rawSkills.languages ??
+                language ??
+                []
+
+        };
+
+    }
+
 
     return {
-        skills: resume.skills ?? [],
-        projects: resume.projects ?? [],
-        experience: resume.experience ?? [],
-        education: resume.education ?? [],
-        certifications: resume.certifications ?? []
+
+        skills,
+
+        projects: Array.isArray(resumeData.projects)
+            ? resumeData.projects
+            : [],
+
+        experience,
+
+        education: Array.isArray(resumeData.education)
+            ? resumeData.education
+            : [],
+
+        certifications:
+            Array.isArray(resumeData.certifications)
+                ? resumeData.certifications
+                : []
+
     };
 
 }

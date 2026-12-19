@@ -1,5 +1,4 @@
-import ollama from "ollama";
-import { z } from "zod";
+import { generateAIResponse } from "./aiProvider";
 
 import {
     JobRequirementsSchema
@@ -14,16 +13,17 @@ type JobInput = {
     maxExperience: number | null;
 };
 
-export async function extractJobRequirements(job: JobInput) {
+export async function extractJobRequirements(
+    job: JobInput
+) {
 
-    const response = await ollama.chat({
+    const requirements = await generateAIResponse({
 
-        model: "qwen2.5:3b",
+        schemaName: "job_requirements",
 
-        messages: [
-            {
-                role: "system",
-                content: `
+        schema: JobRequirementsSchema,
+
+        systemPrompt: `
 You are a job description information extraction assistant.
 
 Extract structured job requirements from the provided job data.
@@ -43,40 +43,24 @@ Rules:
 10. Extract only job-relevant qualifications.
 11. Do not evaluate candidates or make hiring decisions.
 12. Return only valid JSON matching the provided schema.
-                `
-            },
-            {
-                role: "user",
-                content: JSON.stringify(job)
-            }
-        ],
-        
+        `,
 
-        format: z.toJSONSchema(JobRequirementsSchema),
-
-        stream: false,
-
-        options: {
-            temperature: 0
-        }
+        userPrompt: JSON.stringify(job)
 
     });
 
-    const parsedData = JSON.parse(
-        response.message.content
-    );
-
-    const requirements = JobRequirementsSchema.parse(
-        parsedData
-    );
-
     return {
+
         ...requirements,
 
         minExperience:
-            job.minExperience ?? requirements.minExperience,
+            job.minExperience ??
+            requirements.minExperience,
 
         maxExperience:
-            job.maxExperience ?? requirements.maxExperience
+            job.maxExperience ??
+            requirements.maxExperience
+
     };
+
 }
