@@ -176,5 +176,4 @@ Known limits and next steps
 - Add end-to-end tests for recruiter verification, duplicate applications, withdrawal during analysis and provider failures.
 - Add OCR for scanned PDFs and a preview for correcting extraction errors.
 - Define retention and deletion controls before collecting real resumes through the public demo.
-Author
-Atik Attar · Source code · Live demo
+Author Atik Attar · Source code · Live demo
