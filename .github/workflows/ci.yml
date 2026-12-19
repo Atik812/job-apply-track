@@ -1,0 +1,84 @@
+name: JobTrack AI CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  backend:
+    name: Backend Docker Build
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Build backend image
+        run: |
+          docker build \
+            -f apps/backend/Dockerfile \
+            -t jobtrack-backend:ci \
+            .
+
+      - name: Verify Prisma Client import
+        run: |
+          docker run --rm \
+            -e DATABASE_URL=postgresql://build:build@localhost:5432/build \
+            jobtrack-backend:ci \
+            bun -e "import { prisma } from '@repo/db'; console.log(Boolean(prisma))"
+
+  frontend:
+    name: Frontend Docker Build
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Build frontend image
+        run: |
+          docker build \
+            -f apps/frontend/Dockerfile \
+            -t jobtrack-frontend:ci \
+            .
+
+      - name: Validate Nginx configuration
+        run: |
+          docker run --rm jobtrack-frontend:ci nginx -t
+
+      - name: Start frontend container
+        run: |
+          docker run -d \
+            --name frontend-test \
+            -p 51732:51732 \
+            jobtrack-frontend:ci
+
+      - name: Test frontend homepage
+        run: |
+          curl --fail --retry 5 --retry-connrefused \
+            http://localhost:51732/
+
+      - name: Test React Router fallback
+        run: |
+          curl --fail http://localhost:51732/login
+
+      - name: Cleanup
+        if: always()
+        run: docker rm -f frontend-test || true

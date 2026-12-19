@@ -1,0 +1,38 @@
+services:
+
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+
+    container_name: jobtrack-backend
+
+    ports:
+      - "127.0.0.1:4000:4000"
+
+    env_file:
+      - ./apps/backend/.env
+
+    environment:
+      NODE_ENV: production
+      PORT: "4000"
+      OLLAMA_HOST: http://host.docker.internal:11434
+      FRONTEND_URL: http://localhost:51732
+
+    restart: unless-stopped
+
+
+  frontend:
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+
+    container_name: jobtrack-frontend
+
+    ports:
+      - "127.0.0.1:51732:51732"
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
