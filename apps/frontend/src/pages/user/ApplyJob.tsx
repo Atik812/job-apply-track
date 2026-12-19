@@ -57,6 +57,12 @@ import {
 
 
 export default function ApplyJob() {
+    const { jobId } = useParams();
+    const { user } = useAuth();
+    return <ApplicationForm key={JSON.stringify([user?.id, jobId])} />;
+}
+
+function ApplicationForm() {
 
     const { jobId } = useParams();
 
@@ -695,10 +701,8 @@ export default function ApplyJob() {
                                      leading-relaxed">
 
                         I agree to share my resume with
-                        the recruiter and allow automated
-                        extraction and analysis of
-                        job-related information for this
-                        application.
+                        the recruiter and allow Groq and, if needed, Ollama
+                        to process the resume text for this application.
 
                     </span>
 

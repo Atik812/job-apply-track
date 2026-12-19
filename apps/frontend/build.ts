@@ -24,6 +24,7 @@ const result = await Bun.build({
     minify: true,
 
     target: "browser",
+    publicPath: "/",
 
     sourcemap: "none",
 

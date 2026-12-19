@@ -4,6 +4,7 @@ import {
     Clock,
     ListChecks,
     CircleCheck,
+    CircleX,
     LoaderCircle,
     RefreshCw,
     CircleAlert
@@ -20,9 +21,6 @@ import {
 
 import StatCard
     from "../../components/dashboard/StatCard";
-
-import ApplicationOverview
-    from "../../components/dashboard/ApplicationOverview";
 
 import RecentApplications
     from "../../components/dashboard/RecentApplications";
@@ -189,16 +187,15 @@ export default function UserDashboard() {
                 <>
 
                     <div className="grid grid-cols-1
-                                    sm:grid-cols-2
-                                    xl:grid-cols-4
+                                    sm:grid-cols-3
+                                    lg:grid-cols-5
                                     gap-4">
 
                         <StatCard
-                            title="Total Applications"
+                            title="Total applications"
                             value={statistics.totalApplications}
                             icon={Files}
                             color="text-kite-blue"
-                            description="All submitted applications"
                         />
 
                         <StatCard
@@ -206,7 +203,6 @@ export default function UserDashboard() {
                             value={statistics.pendingReview}
                             icon={Clock}
                             color="text-kite-orange"
-                            description="Awaiting recruiter review"
                         />
 
                         <StatCard
@@ -214,7 +210,6 @@ export default function UserDashboard() {
                             value={statistics.statusCounts.SHORTLISTED}
                             icon={ListChecks}
                             color="text-kite-blue"
-                            description="Shortlisted by recruiters"
                         />
 
                         <StatCard
@@ -222,16 +217,15 @@ export default function UserDashboard() {
                             value={statistics.statusCounts.SELECTED}
                             icon={CircleCheck}
                             color="text-kite-green"
-                            description="Successful applications"
                         />
 
+                        <StatCard
+                            title="Rejected"
+                            value={statistics.statusCounts.REJECTED}
+                            icon={CircleX}
+                            color="text-kite-red"
+                        />
                     </div>
-
-
-                    <ApplicationOverview
-                        statistics={statistics}
-                    />
-
                 </>
 
             ) : null}

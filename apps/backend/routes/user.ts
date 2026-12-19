@@ -10,8 +10,6 @@ import {
 import { JobFilterSchema } from "../schemas/jobFilterSchema";
 import { upload } from "../middleware/upload"
 import { parsePdf } from "../utils/parsePdf"
-import { resumeSchema } from "../schemas/resumeSchema"
-import { extractResume } from "../utils/extractResume"
 import {processApplication} from "../services/processApplication";
 import { authMiddleware } from "../middleware/authMiddleware";
 import { roleMiddleware } from "../middleware/roleMiddleware";
@@ -391,16 +389,11 @@ router.post("/jobs/:id/apply",upload.single("resume"),async (req, res) => {
                 });
             }
 
-            // 5. Extract structured resume data using AI
-
-            const resumeData = await extractResume(resumeText);
-
-            // 6. Save resume and application together
-
-            const application = await prisma.$transaction(
+            // Store the application even if both AI services are unavailable.
+            const save = () => prisma.$transaction(
                 async (tx) => {
 
-                    // Recheck availability after AI processing
+                    // Recheck availability after reading the PDF
 
                     const availableJob = await tx.job.findFirst({
                         where: {
@@ -421,7 +414,7 @@ router.post("/jobs/:id/apply",upload.single("resume"),async (req, res) => {
                         data: {
                             fileName: req.file!.originalname,
                             rawText: resumeText,
-                            parsedData: resumeData,
+                            parsedData: { extractionPending: true },
                             userId
                         }
                     });
@@ -448,25 +441,34 @@ router.post("/jobs/:id/apply",upload.single("resume"),async (req, res) => {
                 }
             );
 
+            // Retry serialization conflicts without repeating external calls.
+            async function submit() {
+                for (let attempt = 0; ; attempt++) {
+                    try {
+                        return await save();
+                    } catch (error) {
+                        if (attempt >= 2 || !(error instanceof Error) ||
+                            !("code" in error) || error.code !== "P2034") throw error;
+                        await new Promise(resolve => setTimeout(resolve, 50 * (attempt + 1)));
+                    }
+                }
+            }
+            const application = await submit();
             if (!application) {
-            return res.status(409).json({
-            message: "Job is no longer accepting applications"
+                return res.status(409).json({
+                    message: "Job is no longer accepting applications"
+                });
+            }
+
+            res.status(201).json({
+                message: "Application submitted successfully",
+                application
             });
-
-        }
-
-        // Start background matching analysis
-
             void processApplication(application.id);
-
-            return res.status(201).json({
-            message: "Application submitted successfully",
-            application
-        });
-
+            return;
         } catch (error) {
 
-            console.error("Application submission failed:", error);
+            console.error("Application submission failed:", error instanceof Error ? error.name : "Error");
 
             if (
                 typeof error === "object" &&

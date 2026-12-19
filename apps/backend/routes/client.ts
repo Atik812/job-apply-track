@@ -772,10 +772,11 @@ router.get("/applications/:id",verifiedClientMiddleware,async (req, res) => {
 
             // 4. Select relevant resume information
 
-            const relevantResumeData =
-                getRelevantResumeData(
-                    application.resume.parsedData
-                );
+            const parsed = application.resume.parsedData;
+            const relevantResumeData = parsed && typeof parsed === "object" &&
+                !Array.isArray(parsed) && parsed.extractionPending === true
+                ? null
+                : getRelevantResumeData(parsed);
 
             // 5. Return application details
 

@@ -1,3 +1,4 @@
+import publicJobs from "./routes/publicJobs";
 import express from "express";
 import cors from "cors";
 import multer from "multer";
@@ -58,6 +59,7 @@ app.get("/health", (req, res) => {
 // API Routes
 // ==========================================
 
+app.use("/api/v1/public", publicJobs);
 app.use("/api/v1/auth", authRouter);
 
 app.use("/api/v1/admin", adminRouter);

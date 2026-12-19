@@ -60,7 +60,7 @@ export default function ApplicationProgress({
                                    text-kite-text">
 
                         {processing
-                            ? "Waiting for resume processing..."
+                            ? "Saving your application..."
                             : "Uploading your resume..."}
 
                     </h3>
@@ -69,7 +69,7 @@ export default function ApplicationProgress({
                                   text-kite-secondary mt-1">
 
                         {processing
-                            ? "The server is preparing your application."
+                            ? "Resume analysis will continue after submission."
                             : "Please wait while your PDF is uploaded."}
 
                     </p>

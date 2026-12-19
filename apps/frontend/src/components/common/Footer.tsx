@@ -45,7 +45,7 @@ export default function Footer() {
                             For candidates
                         </h3>
 
-                        <Link to="/register?role=USER">
+                        <Link to="/">
                             Find jobs
                         </Link>
 

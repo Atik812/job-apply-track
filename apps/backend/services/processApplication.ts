@@ -1,3 +1,4 @@
+import { extractResume } from "../utils/extractResume";
 import {
     prisma,
     ApplicationStatus
@@ -68,8 +69,23 @@ export async function processApplication(
 
             });
 
-        if (!application) {
+        if (!application || application.status !== ApplicationStatus.PROCESSING) {
             return;
+        }
+
+        let resumeData = application.resume.parsedData;
+        if (resumeData && typeof resumeData === "object" && !Array.isArray(resumeData)
+            && resumeData.extractionPending === true) {
+            const parsed = await extractResume(application.resume.rawText);
+            const saved = await prisma.resume.updateMany({
+                where: {
+                    id: application.resumeId,
+                    applications: { some: { id: applicationId, status: ApplicationStatus.PROCESSING } }
+                },
+                data: { parsedData: parsed }
+            });
+            if (!saved.count) return;
+            resumeData = parsed;
         }
 
         let requirements = application.job.requirements;
@@ -114,7 +130,7 @@ export async function processApplication(
 
             requirements,
 
-            resumeData: application.resume.parsedData
+            resumeData
 
         });
 
