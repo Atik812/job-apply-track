@@ -701,7 +701,7 @@ function ApplicationForm() {
                                      leading-relaxed">
 
                         I agree to share my resume with
-                        the recruiter and allow Groq and, if needed, Ollama
+                        the recruiter and allow Groq and, if needed, Cloudflare Workers AI
                         to process the resume text for this application.
 
                     </span>

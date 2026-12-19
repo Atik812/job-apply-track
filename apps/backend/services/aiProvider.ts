@@ -35,30 +35,59 @@ export async function generateAIResponse<T extends z.ZodType>(
         return response.choices[0]?.message.content;
     }
 
+    async function askCloudflare() {
+        const account = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
+        const token = process.env.CLOUDFLARE_API_TOKEN?.trim();
+        if (!account || !/^[a-f0-9]{32}$/i.test(account) || !token) {
+            throw Object.assign(new Error("Missing or invalid Cloudflare settings"), {
+                name: "CloudflareConfigurationError"
+            });
+        }
+        const model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+        const response = await fetch(
+            `https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/${model}`,
+            {
+                method: "POST",
+                redirect: "error",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    "Content-Type": "application/json"
+                },
+                signal: AbortSignal.timeout(60000),
+                body: JSON.stringify({
+                    messages, stream: false, temperature: 0, max_tokens: 4096,
+                    response_format: { type: "json_schema", json_schema: jsonSchema }
+                })
+            }
+        );
+        const body = await response.json().catch(() => null) as {
+            success?: boolean;
+            result?: { response?: unknown };
+            errors?: { code?: number }[];
+        } | null;
+        if (!response.ok || body?.success !== true) {
+            const code = body?.errors?.[0]?.code;
+            throw Object.assign(new Error("Workers AI request failed"), {
+                name: typeof code === "number" ? `CloudflareError_${code}` : "CloudflareError",
+                status: response.status
+            });
+        }
+        const output = body.result?.response;
+        return typeof output === "string" ? output : JSON.stringify(output);
+    }
+
+    // Local development only. Groq fallback never reads the old Ollama Cloud settings.
     async function askOllama() {
         const url = new URL(process.env.OLLAMA_HOST || "http://127.0.0.1:11434");
-        const cloud = url.origin === "https://ollama.com";
-        if (url.protocol !== "https:" && !["localhost", "127.0.0.1", "host.docker.internal", "[::1]"].includes(url.hostname)) {
-            throw new Error("Remote Ollama requires HTTPS");
+        if (!["localhost", "127.0.0.1", "host.docker.internal", "[::1]"].includes(url.hostname)) {
+            throw new Error("Local Ollama host required");
         }
-        const headers: Record<string, string> = { "Content-Type": "application/json" };
-        if (cloud && !process.env.OLLAMA_API_KEY) throw new Error("Missing Ollama key");
-        if (cloud) headers.Authorization = `Bearer ${process.env.OLLAMA_API_KEY}`;
         const response = await fetch(new URL("/api/chat", url), {
-            method: "POST", headers, redirect: "error",
+            method: "POST", headers: { "Content-Type": "application/json" }, redirect: "error",
             signal: AbortSignal.timeout(120000),
             body: JSON.stringify({
-                model: process.env.OLLAMA_MODEL || (cloud ? "gpt-oss:20b" : "qwen2.5:3b"),
-                stream: false,
-                options: { temperature: 0 },
-                // Cloud does not support local Ollama's JSON Schema format.
-                ...(cloud ? {} : { format: jsonSchema }),
-                messages: cloud ? [
-                    { role: "system", content: systemPrompt +
-                        "\nReturn a single JSON object without Markdown matching this schema: " +
-                        JSON.stringify(jsonSchema) },
-                    messages[1]
-                ] : messages
+                model: process.env.OLLAMA_MODEL || "qwen2.5:3b",
+                stream: false, options: { temperature: 0 }, format: jsonSchema, messages
             })
         });
         if (!response.ok) throw Object.assign(new Error("Ollama request failed"), { status: response.status });
@@ -66,11 +95,13 @@ export async function generateAIResponse<T extends z.ZodType>(
         return data.message?.content;
     }
 
-    const providers = primary === "groq" ? ["groq", "ollama"] : ["ollama"];
-    for (const name of providers) {
+    const providers = primary === "groq"
+        ? [{ name: "groq", run: askGroq }, { name: "cloudflare", run: askCloudflare }]
+        : [{ name: "ollama", run: askOllama }];
+    for (const { name, run } of providers) {
         const start = Date.now();
         try {
-            const content = await (name === "groq" ? askGroq() : askOllama());
+            const content = await run();
             if (!content?.trim()) throw new Error("Empty response");
             const data = schema.parse(JSON.parse(content));
             console.info(`[AI] ${schemaName} | ${name} | OK | ${Date.now() - start}ms`);
@@ -78,7 +109,7 @@ export async function generateAIResponse<T extends z.ZodType>(
         } catch (error) {
             // Provider errors and validation messages may contain personal information.
             const kind = error instanceof Error ? error.name : "Error";
-            const status = error instanceof Error && "status" in error ? error.status : "";
+            const status = error instanceof Error && "status" in error && typeof error.status === "number" ? error.status : "";
             console.warn(`[AI] ${schemaName} | ${name} | failed | ${kind} ${status}`);
         }
     }
