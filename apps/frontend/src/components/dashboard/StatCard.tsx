@@ -33,7 +33,7 @@ export default function StatCard({
 
     return (
 
-        <div className="bg-white
+        <div className="jt-stat bg-white
                         border border-kite-border
                         rounded-md p-5">
 
@@ -55,7 +55,7 @@ export default function StatCard({
             </div>
 
 
-            <h2 className={`text-3xl
+            <h2 key={value} className={`text-3xl
                             font-medium mt-4
                             ${color}`}>
 

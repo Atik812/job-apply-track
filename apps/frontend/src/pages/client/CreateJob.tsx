@@ -1,3 +1,4 @@
+import {useCelebrate} from "../../layouts/Celebration";
 
 import { ArrowLeft } from "lucide-react";
 
@@ -16,6 +17,7 @@ import { getApiError } from "../../utils/getApiError";
 
 export default function CreateJob() {
 
+    const celebrate = useCelebrate();
     const navigate = useNavigate();
 
     const createJobMutation = useCreateJob();
@@ -30,7 +32,8 @@ export default function CreateJob() {
             const response =
                 await createJobMutation.mutateAsync(data);
 
-            toast.success(response.message);
+            if (response.job.status === "PUBLISHED") celebrate("published");
+            else toast.success(response.message);
 
             navigate(
                 `/client/jobs/${response.job.id}`,

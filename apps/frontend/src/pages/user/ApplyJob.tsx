@@ -1,3 +1,4 @@
+import {useCelebrate} from "../../layouts/Celebration";
 
 import { useRef, useState } from "react";
 
@@ -70,6 +71,7 @@ function ApplicationForm() {
 
     const jobQuery = useJobDetails(jobId ?? "");
 
+    const celebrate = useCelebrate();
     const applyMutation = useApplyForJob();
 
 
@@ -173,8 +175,7 @@ function ApplicationForm() {
 
         try {
 
-            const result =
-                await applyMutation.mutateAsync({
+            await applyMutation.mutateAsync({
 
                     jobId,
 
@@ -184,7 +185,7 @@ function ApplicationForm() {
 
                 });
 
-            toast.success(result.message);
+            celebrate("submitted");
 
             setResume(null);
 

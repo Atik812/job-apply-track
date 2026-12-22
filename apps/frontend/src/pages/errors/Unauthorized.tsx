@@ -21,7 +21,7 @@ export default function Unauthorized() {
 
     return (
 
-        <section className="min-h-screen bg-kite-bg
+        <section className="jt-error min-h-screen bg-kite-bg
                             flex items-center justify-center
                             px-4">
 

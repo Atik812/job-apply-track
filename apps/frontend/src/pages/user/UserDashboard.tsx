@@ -1,3 +1,4 @@
+import { Artwork } from "../../layouts/Artwork";
 
 import {
     Files,
@@ -74,28 +75,12 @@ export default function UserDashboard() {
 
             {/* Dashboard heading */}
 
-            <div className="flex flex-wrap
-                            items-center
-                            justify-between gap-4">
-
+            <div className="jt-welcome">
+                <Artwork kind="USER"/>
                 <div>
-
-                    <h1 className="text-2xl
-                                   font-medium
-                                   text-kite-text">
-
-                        Welcome, {firstName}
-
-                    </h1>
-
-                    <p className="text-sm
-                                  text-kite-secondary
-                                  mt-2">
-
-                        Here's an overview of your job search.
-
-                    </p>
-
+                    <small>Candidate workspace</small>
+                    <h1>Welcome, {firstName}</h1>
+                    <p>Here’s where your applications stand.</p>
                 </div>
 
 

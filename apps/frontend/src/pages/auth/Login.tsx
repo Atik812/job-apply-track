@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { useAuth } from "../../hooks/useAuth";
 
 import {
-    Briefcase,
+    
     Eye,
     EyeOff,
     LoaderCircle
@@ -89,22 +89,19 @@ export default function Login() {
 
                 <div className="text-center mb-8">
 
-                    <Briefcase
-                        size={42}
-                        className="mx-auto text-kite-blue mb-4"
-                    />
+                    
 
                     <h1 className="text-2xl font-medium
                                    text-kite-text">
 
-                        Login to JobTrack AI
+                        Welcome back.
 
                     </h1>
 
                     <p className="text-kite-secondary
                                   text-sm mt-2">
 
-                        Welcome back to your account
+                        Log in to your JobTrack AI account.
 
                     </p>
 

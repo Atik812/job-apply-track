@@ -1,0 +1,36 @@
+.jt-party{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9000;animation:jtFadeParty 2.8s both}
+.jt-impact{position:absolute;top:36%;left:50%;width:0;height:0}
+.jt-wave,.jt-fetti,.jt-flight,.jt-medal,.jt-message{position:absolute;display:block}
+.jt-wave{inset:-60px;width:120px;height:120px;border:4px solid #2753ff;border-radius:50%;animation:jtWave .78s .48s ease-out both}
+.jt-party[data-kind=published] .jt-wave{border-color:#ff713b}
+.jt-wave.jt-echo{animation-delay:.62s;border-width:2px}
+.jt-fetti{width:9px;height:16px;border-radius:2px;animation:jtScatter 1.86s var(--lag) linear both}
+.jt-fetti:nth-child(3n){height:9px;border-radius:50%}
+.jt-fetti:nth-child(4n){width:22px;height:22px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.jt-flight{width:132px;height:132px;inset:-66px;filter:drop-shadow(0 10px 9px #14264c40);animation:jtFly .95s both}
+.jt-party[data-kind=published] .jt-flight{animation-name:jtLaunch}
+.jt-medal{width:96px;height:96px;inset:-48px;filter:drop-shadow(0 6px 16px #13254440);animation:jtPop .54s .68s both}
+.jt-medal path{stroke-dasharray:1;animation:jtDraw .35s .94s both}
+.jt-message{top:60px;left:50%;translate:-50% 0;white-space:nowrap;padding:14px 24px;border-radius:40px;color:white;background:#254bfa;box-shadow:0 10px 36px #14286538;font:700 clamp(16px,4vw,21px)/1.25 Arial,sans-serif;letter-spacing:-.035em;animation:jtPop .48s .57s both}
+.jt-party[data-kind=published] .jt-message{background:#ff803b;color:#16181e}
+@keyframes jtFly{0%{transform:translate(-55vw,32vh) rotate(32deg) scale(.2)}45%,62%{transform:none}100%{transform:translate(58vw,-55vh) rotate(-18deg) scale(.5)}}
+@keyframes jtLaunch{0%{transform:translateY(75vh) rotate(-30deg)}45%,62%{transform:rotate(-20deg)}100%{transform:translate(26vw,-60vh)}}
+@keyframes jtWave{from{opacity:0;transform:scale(.2)}15%{opacity:.85}to{opacity:0;transform:scale(2.4)}}
+@keyframes jtScatter{
+ 0%{opacity:0;transform:scale(.1)}
+ 5%{opacity:1;animation-timing-function:cubic-bezier(.12,.7,.22,1)}
+ 48%{opacity:1;transform:translate(var(--dx),var(--dy)) rotate(var(--spin));animation-timing-function:ease-in}
+ 100%{opacity:0;transform:translate(calc(var(--dx)*1.2),calc(var(--dy) + 220px)) rotate(calc(var(--spin)*1.6))}}
+@keyframes jtDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes jtPop{0%{opacity:0;transform:scale(.3)}65%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
+@keyframes jtFadeParty{0%,83%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ .jt-party,.jt-party *{animation:none!important}
+ .jt-party .jt-impact{top:10%}
+ .jt-party .jt-impact>div[aria-hidden]{display:none}
+ .jt-party .jt-message{top:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .jt-party::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 380px 300px at 50% 36%,#ffffffed 5%,#ffffffe0 40%,transparent 100%);animation:jtVeil .32s both}
+ @keyframes jtVeil{from{opacity:0}to{opacity:1}}
+}

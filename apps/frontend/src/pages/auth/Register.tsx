@@ -1,6 +1,6 @@
 
 import { Link, useSearchParams } from "react-router";
-import { Briefcase, ArrowLeft } from "lucide-react";
+import {  ArrowLeft } from "lucide-react";
 import UserRegisterForm from "../../components/auth/UserRegisterForm";
 import AccountTypeSelector, {
     type AccountType
@@ -68,15 +68,12 @@ export default function Register() {
 
                 <div className="text-center mb-8">
 
-                    <Briefcase
-                        size={42}
-                        className="mx-auto text-kite-blue mb-4"
-                    />
+                    
 
                     <h1 className="text-2xl font-medium
                                    text-kite-text">
 
-                        Create your account
+                        Create an account.
 
                     </h1>
 
@@ -84,7 +81,7 @@ export default function Register() {
 
                         {showForm
                             ? "Enter your details to create an account"
-                            : "How would you like to use JobTrack AI?"}
+                            : "Choose how you’ll use JobTrack AI."}
 
                     </p>
 

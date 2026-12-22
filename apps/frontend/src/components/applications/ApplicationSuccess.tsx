@@ -1,6 +1,7 @@
+import Outcome from "./Outcome";
 
 import {
-    CircleCheck,
+
     ArrowRight
 } from "lucide-react";
 
@@ -34,52 +35,13 @@ export default function ApplicationSuccess({
 
     return (
 
-        <div className="max-w-xl mx-auto
+        <div className="jt-receipt max-w-xl mx-auto
                         bg-white border
                         border-kite-border
-                        rounded-md p-8
+                        rounded-md p-3 sm:p-6
                         text-center">
 
-            <div className="w-20 h-20 mx-auto
-                            bg-green-50 rounded-full
-                            flex items-center
-                            justify-center">
-
-                <CircleCheck
-                    size={45}
-                    className="text-kite-green"
-                />
-
-            </div>
-
-
-            <h1 className="text-2xl font-medium
-                           text-kite-text mt-6">
-
-                Application Submitted!
-
-            </h1>
-
-
-            <p className="text-sm
-                          text-kite-secondary mt-3">
-
-                You have successfully applied for
-
-            </p>
-
-            <p className="font-medium text-kite-text mt-2">
-
-                {jobTitle}
-
-            </p>
-
-            <p className="text-sm text-kite-secondary">
-
-                {company}
-
-            </p>
-
+            <Outcome status="APPLIED" title={jobTitle} company={company} receipt/>
 
             <div className="bg-kite-bg
                             rounded-md p-4 mt-6

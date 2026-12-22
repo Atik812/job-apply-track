@@ -1,0 +1,115 @@
+/* Shared typography and colors live within the application surfaces. */
+.jt-public,.jt-work,.jt-error{
+ --color-kite-bg:#f6f6f2;--color-kite-text:#151619;--color-kite-secondary:#51555e;--color-kite-muted:#656970;
+ --color-kite-border:#dedfdf;--color-kite-blue:#234eff;--color-kite-blue-hover:#163ac2;
+ --color-kite-blue-light:#eef1ff;--color-kite-orange:#b54808;--color-kite-green:#067251;--color-kite-red:#bd3432;
+ font-family:Arial,"Helvetica Neue",sans-serif;color:#151619;min-height:100vh;background:#f8f8f5;
+}
+.jt-public{display:flex;flex-direction:column}
+.jt-public main{flex:1}
+.jt-auth{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.08fr);gap:6%;align-items:center;padding:44px 0 64px;max-width:1190px}
+.jt-poster,.jt-welcome{position:relative;overflow:hidden;background:#234eff;color:white;border-radius:28px;isolation:isolate}
+.jt-poster{min-height:590px;display:flex;flex-direction:column;padding:clamp(22px,3.5vw,56px);padding-bottom:12px;align-self:start;position:sticky;top:26px}
+.jt-poster>div,.jt-welcome small{font:12px/1.4 'Courier New',monospace;letter-spacing:.11em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.jt-poster>div:before,.jt-welcome small:before{content:"";width:8px;height:8px;background:#ffad66;border-radius:100%}
+.jt-poster h2{font-size:clamp(56px,5.5vw,82px);line-height:.96;letter-spacing:-.073em;font-weight:600;margin:30px 0 14px}
+.jt-poster[data-company=true],.jt-work[data-role=CLIENT] .jt-welcome{background:#1b1c22}
+.jt-poster .jt-illustration{width:100%;margin:auto auto 0}
+.jt-form>section{padding:0;min-height:0;background:none}
+.jt-form>section>div{background:transparent;padding:0;border:0}
+.jt-form>section>div>.text-center:first-child{text-align:left}
+.jt-form h1,.jt-main h1,.jt-error h1{font-weight:650;letter-spacing:-.057em;line-height:1.09;font-size:clamp(32px,3.5vw,54px);overflow-wrap:anywhere}
+.jt-form h1{font-size:clamp(34px,3.6vw,50px)}
+.jt-form h1+p{font-size:16px;margin-top:12px}
+.jt-form label{font-weight:600}
+.jt-form :is(input,textarea),.jt-main :is(input,textarea,select){background-color:white;border-radius:12px;transition:border-color .2s,box-shadow .2s}
+.jt-form input:not([type=checkbox]){min-height:49px}
+.jt-form :is(input,textarea):focus,.jt-main :is(input,textarea,select):focus{box-shadow:0 0 0 3px #234eff14;border-color:#234eff}
+.jt-form button[aria-pressed]{border-radius:18px;transition:transform .25s}
+.jt-form button[aria-pressed=true]{background:#eef2ff}
+.jt-form button[aria-pressed]:hover{transform:translateY(-3px)}
+.jt-form button.bg-kite-blue{min-height:50px}
+.jt-width{width:min(90%,1216px);margin:auto}
+.jt-bar{background:#fff;border-bottom:1px solid #e4e4e0}
+.jt-bar>.jt-width,.jt-bar nav,.jt-bar nav a,.jt-person,.jt-person button,.jt-welcome>a,.jt-welcome>button{display:flex;align-items:center}
+.jt-bar>.jt-width{min-height:80px;justify-content:space-between;gap:20px}
+.jt-bar nav{gap:4px}
+.jt-bar nav a{gap:9px;color:#565c66;font-size:15px;letter-spacing:-.02em;border-radius:30px;padding:12px 18px;transition:background .25s}
+.jt-bar nav a:hover{background:#f3f4f7}
+.jt-bar nav a.active{color:#fff;background:#18191c}
+.jt-person{gap:11px}
+.jt-person>span{background:#ffd5a1;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;font-weight:bold}
+[data-role=ADMIN] .jt-person>span{background:#a6e9cf}
+[data-role=USER] .jt-person>span{background:#cddaff}
+.jt-person strong,.jt-person small{display:block;max-width:142px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:1.4}
+.jt-person small{font-size:12px;color:#626569}
+.jt-person button{border-left:1px solid #ddd;padding:8px 0 8px 16px;margin-left:5px;cursor:pointer}
+.jt-person button:hover{color:#bd3432}
+.jt-main{padding:34px 0 70px}
+.jt-main h1{font-size:clamp(29px,3vw,44px)}
+.jt-main :is(h2,h3){letter-spacing:-.033em;font-weight:600}
+.jt-main .bg-white.rounded-md,.jt-main div.border.rounded-md,.jt-error .bg-white{border-radius:18px}
+.jt-main .bg-white.border{border-color:#e4e5e4;box-shadow:0 3px 9px #13151a04}
+.jt-main :is(a,button).rounded-md,.jt-form button.bg-kite-blue,.jt-error a{border-radius:40px}
+.jt-main :is(a,button),.jt-form button,.jt-error a{transition:transform .2s,background-color .2s,box-shadow .2s}
+.jt-main :is(a,button).bg-kite-blue:hover,.jt-form button.bg-kite-blue:hover,.jt-error a:hover{transform:translateY(-2px);box-shadow:0 7px 18px #234eff27}
+.jt-main table tbody tr{transition:background-color .2s}
+.jt-main table tbody tr:hover{background:#f6f8ff}
+.jt-main table thead{background:#f6f7fb}
+.jt-welcome{display:flex;align-items:flex-start;flex-direction:column;justify-content:center;padding:30px 36% 30px 3.6%;min-height:235px;border-radius:23px}
+.jt-work[data-role=ADMIN] .jt-welcome{background:#103c36}
+.jt-welcome .jt-illustration{position:absolute;right:4%;height:99%;width:31%;top:0;pointer-events:none}
+.jt-welcome h1{font-size:clamp(36px,4vw,56px);margin:11px 0 6px}
+.jt-welcome p{font-size:16px;color:#ffffffde}
+.jt-welcome>a,.jt-welcome>button{margin-top:18px;padding:10px 18px;gap:9px;font-size:14px;border-radius:40px;color:#121417;background:#fff;border:0;cursor:pointer;font-weight:600}
+.jt-welcome>a:hover,.jt-welcome>button:hover{background:#fff3e6;transform:translateY(-2px)}
+.jt-main .jt-stat{transition:transform .24s ease,box-shadow .24s ease;padding:21px}
+.jt-main .jt-stat:hover{transform:translateY(-4px);box-shadow:0 12px 26px #1c26320b}
+.jt-stat svg{width:34px;height:34px;padding:7px;border-radius:10px;background:color-mix(in srgb,currentColor 10%,white);flex-shrink:0}
+.jt-stat h2{color:#17191e;font-size:36px;line-height:1.05;letter-spacing:-.06em;font-weight:600;margin-top:12px}
+.jt-main .jt-stat>div{gap:4px}
+.jt-error{background:radial-gradient(ellipse at top,#e6ebff,transparent 65%),#f8f8f5}
+.jt-error h1{color:#234eff;font-size:clamp(80px,12vw,180px);line-height:1}
+.jt-error h2{font-weight:600}
+@keyframes jtSlide{from{opacity:0;transform:translateY(14px)}}
+@keyframes jtDrift{to{translate:0 -7px;rotate:3deg}}
+@keyframes jtTrace{0%,10%{stroke-dashoffset:130}65%,100%{stroke-dashoffset:0}}
+@keyframes jtPop{0%{opacity:0;scale:.88}75%{scale:1.05}100%{scale:1}}
+@keyframes jtTwirl{50%{transform:rotate(88deg) scale(.8)}}
+@media(prefers-reduced-motion:no-preference){
+.jt-illustration .jt-drift,.jt-illustration .jt-bob{transform-origin:center;animation:jtDrift 3s ease-in-out alternate 2}
+.jt-illustration .jt-drift{animation:jtDrift 2.4s ease-in-out alternate 2}
+.jt-illustration .jt-bob{animation:jtDrift 2s .25s ease-in-out alternate-reverse 2}
+.jt-spark{transform-box:fill-box;transform-origin:center;animation:jtTwirl 4s ease-in-out}
+.jt-trace{stroke-dasharray:130;animation:jtTrace 1.45s ease-out}
+.jt-main>div>*,.jt-form,.jt-poster,.jt-error>*,.jt-main .grid>.bg-white,.jt-main tbody tr{animation:jtSlide .45s cubic-bezier(.2,.76,.27,1) backwards}
+.jt-main>div>:nth-child(2),.jt-main .grid>.bg-white:nth-child(2),.jt-main tbody tr:nth-child(2){animation-delay:.055s}
+.jt-main>div>:nth-child(3),.jt-main .grid>.bg-white:nth-child(3),.jt-main tbody tr:nth-child(3){animation-delay:.11s}
+.jt-main>div>:nth-child(n+4),.jt-main .grid>.bg-white:nth-child(n+4),.jt-main tbody tr:nth-child(n+4){animation-delay:.16s}
+.jt-stat h2,.jt-main [role=dialog],.jt-main h1{animation:jtPop .42s ease-out}
+}
+@media(max-width:1000px){
+.jt-width{width:94%}.jt-person>div{display:none}.jt-bar nav a{padding:11px 14px;font-size:14px}
+.jt-auth{gap:4%;grid-template-columns:38% 58%}.jt-poster{min-height:470px}
+.jt-main .jt-stat{padding:15px}
+}
+@media(max-width:790px){
+.jt-auth{display:block;padding:26px 0 44px}
+.jt-poster{position:relative;top:auto;min-height:0;display:flex;flex-direction:row;align-items:center;padding:18px 22px;border-radius:19px;justify-content:space-between;margin-bottom:26px}
+.jt-poster>div{display:none}.jt-poster h2{font-size:clamp(26px,6vw,42px);width:54%;margin:0}.jt-poster br{display:none}.jt-poster br:after{content:' '}
+.jt-poster .jt-illustration{width:40%;max-height:132px;margin:0}
+.jt-bar>.jt-width{flex-wrap:wrap;padding:12px 0;gap:12px}
+.jt-width{width:92%}.jt-bar nav{order:3;width:100%;overflow:auto}
+.jt-bar nav a{flex:auto;justify-content:center;font-size:13px;gap:5px;padding:10px 6px;white-space:nowrap}
+.jt-bar nav svg{width:15px}.jt-person>span{width:35px;height:35px}
+.jt-main{padding-top:22px}.jt-welcome{padding:22px;min-height:190px}
+.jt-welcome h1{font-size:32px;max-width:100%}.jt-welcome>div{max-width:70%}
+.jt-welcome small{font-size:10px;letter-spacing:.03em}.jt-welcome p{font-size:14px}
+.jt-welcome .jt-illustration{width:37%;right:0;top:10%}
+.jt-main .grid:has(>.jt-stat){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.jt-stat:nth-child(5){grid-column:span 2}
+.jt-stat h2{font-size:30px}.jt-stat svg{width:27px;height:27px;padding:5px}
+.jt-stat .text-sm{font-size:13px}
+}
+@media(max-width:400px){.jt-bar nav svg{display:none}.jt-main .jt-stat{padding:12px}.jt-stat>div{flex-wrap:wrap}.jt-welcome{padding:18px}.jt-welcome .jt-illustration{top:17%;width:32%}}
+@media(prefers-reduced-motion:reduce){.jt-work *,.jt-form *,.jt-error *{transition:none!important;animation:none!important}}

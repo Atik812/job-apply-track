@@ -2,9 +2,11 @@
 import { Routes, Route, Link } from "react-router";
 
 import "./index.css";
+import "./workspace.css";
+import Workspace from "./layouts/Workspace";
 
 import PublicLayout from "./layouts/PublicLayout";
-import UserLayout from "./layouts/UserLayout";
+
 import Home from "./pages/public/Home";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
@@ -15,10 +17,10 @@ import ProtectedRoute from "./routes/ProtectedRoute";
 import RoleRoute from "./routes/RoleRoute";
 import GuestRoute from "./routes/GuestRoute";
 import DashboardRedirect from "./routes/DashboardRedirect";
-import ClientLayout from "./layouts/ClientLayout";
+
 import CreateJob from "./pages/client/CreateJob";
 import JobApplicants from "./pages/client/JobApplicants";
-import AdminLayout from "./layouts/AdminLayout";
+
 
 
 
@@ -82,7 +84,7 @@ export function App() {
 
         <Route element={<RoleRoute allowedRoles={["USER"]} />}>
 
-            <Route element={<UserLayout />}>
+            <Route element={<Workspace />}>
 
                 <Route
                     path="/user/dashboard"
@@ -123,7 +125,7 @@ export function App() {
 
         <Route element={<RoleRoute allowedRoles={["CLIENT"]} />}>
 
-            <Route element={<ClientLayout />}>
+            <Route element={<Workspace />}>
 
                 <Route
                     path="/client/dashboard"
@@ -168,7 +170,7 @@ export function App() {
 
         <Route element={<RoleRoute allowedRoles={["ADMIN"]} />}>
 
-            <Route element={<AdminLayout />}>
+            <Route element={<Workspace />}>
 
                 <Route
                     path="/admin/dashboard"
@@ -217,7 +219,7 @@ export function App() {
     <Route
         path="*"
         element={
-            <div className="min-h-screen
+            <div className="jt-error min-h-screen
                             flex flex-col
                             items-center
                             justify-center

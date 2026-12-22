@@ -1,3 +1,4 @@
+import { Artwork } from "../../layouts/Artwork";
 import {
     Briefcase,
     Globe,
@@ -115,26 +116,12 @@ export default function ClientDashboard() {
 
             {/* Welcome section */}
 
-            <div className="flex flex-wrap
-                            items-center
-                            justify-between gap-4">
-
+            <div className="jt-welcome">
+                <Artwork kind="CLIENT"/>
                 <div>
-
-                    <h1 className="text-2xl font-medium
-                                   text-kite-text">
-
-                        Welcome, {user?.name.split(" ")[0]}
-
-                    </h1>
-
-                    <p className="text-sm
-                                  text-kite-secondary mt-2">
-
-                        Manage your recruitment activities.
-
-                    </p>
-
+                    <small>Recruiter workspace</small>
+                    <h1>{profile.companyName}</h1>
+                    <p>{isVerified ? "Manage openings and review your applicants." : "Track your company verification here."}</p>
                 </div>
 
 

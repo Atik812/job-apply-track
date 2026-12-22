@@ -1,3 +1,4 @@
+import { Artwork } from "../../layouts/Artwork";
 import {
     Users,
     Clock,
@@ -78,15 +79,12 @@ export default function AdminDashboard() {
     return (
         <div className="max-w-7xl mx-auto space-y-6">
 
-            <div className="flex items-center justify-between gap-4">
+            <div className="jt-welcome">
+                <Artwork kind="ADMIN"/>
                 <div>
-                    <h1 className="text-2xl font-medium text-kite-text">
-                        Welcome, {user?.name}
-                    </h1>
-
-                    <p className="text-sm text-kite-secondary mt-2">
-                        Manage recruiter verification requests.
-                    </p>
+                    <small>Administration</small>
+                    <h1>Verification desk</h1>
+                    <p>Review company profiles and manage approvals.</p>
                 </div>
 
                 <button
@@ -97,14 +95,14 @@ export default function AdminDashboard() {
                     className="text-kite-blue disabled:opacity-50"
                 >
                     <RefreshCw
-                        size={20}
+                        size={18}
                         className={
                             recruitersQuery.isFetching
                                 ? "animate-spin"
                                 : ""
                         }
                     />
-                </button>
+                Refresh</button>
             </div>
 
             {/* Statistics */}

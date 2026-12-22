@@ -1,3 +1,4 @@
+import Outcome from "../../components/applications/Outcome";
 
 import { useRef, useState } from "react";
 
@@ -239,6 +240,10 @@ export default function ApplicationDetails() {
 
             </Link>
 
+
+            {!applicationQuery.isError && (status === "SELECTED" || status === "REJECTED" || status === "APPLIED") && (
+                <Outcome key={status} status={status} title={job.title} company={job.company}/>
+            )}
 
             {/* Job header */}
 
